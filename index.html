@@ -203,6 +203,8 @@
   .pay-bi{ display:grid; grid-template-columns:1fr 1fr; gap:56px;}
   .pay-bi h3{ font-size:1.5rem; color:var(--cream); margin-bottom:12px;}
   .pay-bi .pay-intro{ color:var(--cream); font-size:0.95rem; margin-bottom:6px;}
+  .ny-reserva p{ color:var(--cream); max-width:64ch; margin-bottom:8px;}
+  .ny-reserva .ny-reserva-en{ color:var(--cream-dim); font-style:italic; font-size:0.95rem;}
   .ny-actions{ display:flex; flex-wrap:wrap; gap:16px; margin-top:34px;}
   .maridaje-agotado{ margin-top:48px; padding:44px 32px; border:1px solid var(--gold-line); background:rgba(201,168,76,0.05); text-align:center;}
   .agotado-tag{ display:inline-block; text-transform:uppercase; letter-spacing:0.2em; font-size:0.75rem; color:var(--gold); border:1px solid var(--gold-line); padding:5px 14px; margin-bottom:18px;}
@@ -896,6 +898,13 @@
     </div>
 
     <div class="ny-pay">
+      <!-- ============================================================
+           GUIA PARA PAGAR EL ABONO (OCULTA, ES / EN)
+           El abono se paga cuando la reserva ya esta confirmada, siguiendo
+           las indicaciones que se envian por correo. Para volver a mostrar
+           la guia, borra esta apertura de comentario y el cierre
+           "FIN GUIA ABONO" mas abajo.
+           ============================================================
       <div class="pay-bi">
         <div>
           <h3>Cómo pagar tu abono</h3>
@@ -920,8 +929,15 @@
           </dl>
         </div>
       </div>
+           FIN GUIA ABONO -->
+
+      <div class="ny-reserva">
+        <p>Para reservar tu lugar, completa el formulario de reserva. Una vez confirmada tu reserva, te enviaremos por correo las indicaciones para pagar el abono del 50%.</p>
+        <p class="ny-reserva-en" lang="en">To book your spot, fill out the reservation form. Once your reservation is confirmed, we will email you the instructions to pay the 50% deposit.</p>
+      </div>
       <div class="ny-actions">
-        <a class="btn-primary" href="https://micrositios.getnet.cl/temoaisunset" target="_blank" rel="noopener">Pagar abono online / Pay deposit online</a>
+        <a class="btn-primary" href="#reservas" data-prefill="ano-nuevo">Reservar mi cupo / Reserve my spot</a>
+        <!-- BOTON DE PAGO (OCULTO): <a class="btn-primary" href="https://micrositios.getnet.cl/temoaisunset" target="_blank" rel="noopener">Pagar abono online / Pay deposit online</a> -->
         <a class="btn-outline" href="https://wa.me/56942418603" target="_blank" rel="noopener">Reservas por WhatsApp +56 9 4241 8603</a>
       </div>
     </div>
@@ -982,6 +998,12 @@
         <a href="https://instagram.com/te_moai" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
         <a href="https://facebook.com/temoaisunset" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
       </div>
+      <!-- ============================================================
+           PAGO ONLINE CON GETNET (OCULTO)
+           Incluye el texto, la guia de campos y el boton "Pagar mi cuenta Online".
+           Para volver a mostrarlo, borra esta apertura de comentario y el
+           cierre "FIN PAGO ONLINE" que aparece mas abajo.
+           ============================================================
       <div class="res-pay">
         <p>¿Quieres regalar una comida? ¿Quieres abonar una cena o almuerzo para algún cliente importante? ¿O simplemente vas a abonar el 50% de uno de nuestros eventos exclusivos, como el maridaje? Puedes hacerlo de forma segura desde nuestro sitio, en conjunto con Getnet de Banco Santander.</p>
         <p class="pay-intro">Al presionar el botón se abre el formulario de pago seguro de Getnet. Complétalo así:</p>
@@ -997,6 +1019,7 @@
           Pagar mi cuenta Online
         </a>
       </div>
+           FIN PAGO ONLINE -->
     </div>
 
     <form id="reserva-form" action="https://formspree.io/f/xeaogbjp" method="POST">
@@ -1087,6 +1110,19 @@
       const lang = btn.dataset.lang;
       langBtns.forEach(b => b.classList.toggle('active', b === btn));
       i18nEls.forEach(el => { el.textContent = el.dataset[lang]; });
+    });
+  });
+
+  // Boton "Reservar mi cupo" de Año Nuevo: deja listo el formulario de Reservas
+  document.querySelectorAll('[data-prefill="ano-nuevo"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      set('fecha', '2026-12-31');
+      set('hora', '19:00');
+      const msg = document.getElementById('mensaje');
+      if (msg && !msg.value.trim()) {
+        msg.value = 'Reserva para la Cena Maridaje de Año Nuevo (31 de diciembre, 19:00 a 22:00 hrs). Espero las indicaciones para pagar el abono del 50%.';
+      }
     });
   });
 
