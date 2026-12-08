@@ -1061,7 +1061,7 @@
         <label for="mensaje">Comentarios (alergias, ocasión especial, etc.)</label>
         <textarea id="mensaje" name="mensaje"></textarea>
       </div>
-      <input type="hidden" name="_subject" value="Nueva reserva — Te Moai Sunset">
+      <input type="hidden" name="_subject" id="_subject" value="Nueva reserva — Te Moai Sunset">
       <button type="submit" class="form-submit">Enviar reserva</button>
       <p class="form-note">Al enviar, recibiremos tu solicitud por correo y te confirmaremos la disponibilidad. Para reservas del mismo día, envíala hasta las 17:00 hrs (hora de Isla de Pascua); si es más tarde, llámanos al <a href="tel:+56323431864">+56 32 343 1864</a> para confirmar disponibilidad para la noche.</p>
       <p id="form-status"></p>
@@ -1133,9 +1133,12 @@
     e.preventDefault();
     status.textContent = 'Enviando...';
     try{
+      const data = new FormData(form);
+      const val = (id) => document.getElementById(id).value.trim().replace(/\s+/g, ' ');
+      data.set('_subject', `Nueva reserva: ${val('nombre')} - ${val('fecha')} ${val('hora')} - ${val('personas')} pers.`);
       const res = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: data,
         headers: { 'Accept': 'application/json' }
       });
       if(res.ok){
