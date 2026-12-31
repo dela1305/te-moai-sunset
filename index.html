@@ -337,7 +337,7 @@
       transition:right 0.35s ease; border-left:1px solid var(--gold-line); z-index:99;
     }
     .nav-mobile.open{ right:0;}
-    .nav-toggle{ display:flex;}
+    .nav-toggle{ display:flex; position:relative; z-index:101;} /* sobre el panel, para poder cerrarlo */
     .hero{ padding-top:130px;}
     .hero-grid{ grid-template-columns:1fr; gap:56px;}
     .hero-media{ order:-1;}
@@ -350,6 +350,11 @@
     .ambiente-item{ height:280px;}
     .ambiente-tall{ grid-row:auto; height:280px;}
     .map-embed{ min-height:320px;}
+    /* Ubicacion: que el correo largo no ensanche la pagina ni empuje el boton del menu fuera de la pantalla */
+    .ubic-grid{ grid-template-columns:minmax(0,1fr);}
+    .ubic-info{ padding:32px 20px;}
+    .ubic-list{ grid-template-columns:minmax(0,1fr);}
+    .ubic-list li{ flex-direction:column; gap:2px; overflow-wrap:anywhere;}
     .form-row{ grid-template-columns:1fr;}
     section{ padding:90px 0;}
   }
